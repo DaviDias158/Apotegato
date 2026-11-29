@@ -41,9 +41,9 @@ func _init(
 	p_detection_distance: float = 160.0,
 	p_give_up_distance: float = 288.0,
 	p_attack_range: float = 24.0,
-	p_warning_seconds: float = 0.4,
+	p_warning_seconds: float = 0.2,
 	p_lunge_seconds: float = 0.12,
-	p_rest_seconds: float = 0.7
+	p_rest_seconds: float = 0.2
 ) -> void:
 	detection_distance = p_detection_distance
 	give_up_distance = maxf(p_give_up_distance, p_detection_distance)
