@@ -35,10 +35,10 @@ class Entry:
 	## Nome da pasta de arte em `assets/art/creatures/` (o bicho que a criatura é).
 	var sprite: String
 
-	## Se ela machuca um coração inteiro ou mais (usado só para a arte provisória
+	## Se ela machuca dois corações inteiros ou mais (usado só para a arte provisória
 	## da forte, até a #38 trazer a arte de verdade).
 	func is_strong() -> bool:
-		return damage >= Hearts.HALVES_PER_HEART
+		return damage >= Hearts.HALVES_PER_HEART * 2
 
 
 ## As criaturas, na ordem do CSV.

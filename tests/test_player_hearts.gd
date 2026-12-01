@@ -73,8 +73,8 @@ func test_invulnerability_is_steady_with_reduced_effects() -> void:
 	assert_almost_eq(alphas.keys()[0], Player.REDUCED_DIM_ALPHA, 0.001)
 
 
-func test_invulnerability_lasts_one_second_by_default() -> void:
-	assert_eq(_player.invulnerability_time, 1.0)
+func test_invulnerability_lasts_two_tenths_of_a_second_by_default() -> void:
+	assert_eq(_player.invulnerability_time, 0.2)
 
 
 func test_invulnerability_ends_after_its_time() -> void:

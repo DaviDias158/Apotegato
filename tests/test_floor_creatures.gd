@@ -150,9 +150,9 @@ func test_floor_one_has_only_weak_creatures_of_the_region() -> void:
 	for creature in _all_creatures_over(20):
 		assert_true(creature.creature_id.ends_with("mata_atlantica"), creature.creature_id)
 		assert_false(creature.creature_id.contains("grande"), "Forte no andar 1")
-		assert_eq(creature.damage, 1)
+		assert_eq(creature.damage, 2)
 		assert_eq(creature.hits_to_defeat, 3)
-		assert_eq(creature.speed, 70.0)
+		assert_eq(creature.speed, 100.0)
 
 
 func test_floor_three_can_have_strong_creatures_too() -> void:
@@ -163,9 +163,9 @@ func test_floor_three_can_have_strong_creatures_too() -> void:
 	for creature in _all_creatures_over(30):
 		if creature.creature_id.contains("grande"):
 			strong += 1
-			assert_eq(creature.damage, 2)
+			assert_eq(creature.damage, 4)
 			assert_eq(creature.hits_to_defeat, 4)
-			assert_eq(creature.speed, 80.0)
+			assert_eq(creature.speed, 120.0)
 		else:
 			weak += 1
 	assert_gt(strong, 0, "A forte aparece a partir do andar 3")

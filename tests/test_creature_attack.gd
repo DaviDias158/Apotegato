@@ -51,7 +51,7 @@ func test_combat_numbers_default_to_the_design() -> void:
 	assert_eq(creature.warning_seconds, 0.4)
 	assert_eq(creature.lunge_seconds, 0.12)
 	assert_eq(creature.lunge_speed, 160.0)
-	assert_eq(creature.rest_seconds, 0.7)
+	assert_eq(creature.rest_seconds, 0.2)
 	assert_eq(creature.knockback_speed, 160.0)
 	assert_eq(creature.knockback_seconds, 0.12)
 
@@ -83,7 +83,7 @@ func test_setup_with_catalog_data_sets_damage_hits_and_speed() -> void:
 
 func test_strong_creature_is_bigger_and_darker_for_now() -> void:
 	var data := CreatureCatalog.Entry.new()
-	data.damage = 2
+	data.damage = 4
 	data.hits = 4
 	data.speed = 80.0
 	var creature: Creature = autofree(CreatureScene.instantiate())
