@@ -30,9 +30,9 @@ func test_regions_are_known() -> void:
 		assert_true(Regions.is_valid(entry.region), "%s: região %s" % [entry.id, entry.region])
 
 
-func test_damage_is_half_or_one_heart() -> void:
+func test_damage_is_between_one_and_two_hearts() -> void:
 	for entry in _catalog.all():
-		assert_between(entry.damage, 1, Hearts.HALVES_PER_HEART, "dano de %s" % entry.id)
+		assert_between(entry.damage, 1, Hearts.HALVES_PER_HEART * 2, "dano de %s" % entry.id)
 
 
 func test_numbers_are_positive() -> void:
@@ -52,8 +52,11 @@ func test_every_region_has_a_creature_on_floor_one() -> void:
 
 func test_weak_creatures_are_the_ones_on_floor_one() -> void:
 	for region in Regions.IDS:
+		var weakest := 99
+		for entry in _catalog.entries_for(region, 99):
+			weakest = mini(weakest, entry.damage)
 		for entry in _catalog.entries_for(region, 1):
-			assert_false(entry.is_strong(), "%s aparece no andar 1 sendo forte" % entry.id)
+			assert_eq(entry.damage, weakest, "%s aparece no andar 1 sendo forte" % entry.id)
 
 
 func test_every_creature_has_a_sprite_folder_name() -> void:

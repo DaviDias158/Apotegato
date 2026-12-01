@@ -90,13 +90,13 @@ func test_defeating_creatures_is_optional_to_collect_and_climb() -> void:
 
 
 func test_each_defeated_creature_grows_the_light() -> void:
-	assert_almost_eq(_light().texture_scale, 0.6, 0.0001)
+	assert_almost_eq(_light().texture_scale, 0.7, 0.0001)
 	var creatures := _floor.get_creatures()
 	for i in 2:
 		for hit in 3:
 			creatures[i].take_scratch()
 	assert_eq(_light().defeated, 2)
-	assert_almost_eq(_light().texture_scale, 0.84, 0.0001)
+	assert_almost_eq(_light().texture_scale, 1.06, 0.0001)
 
 
 func test_scratching_a_creature_through_the_player_raises_the_light() -> void:
@@ -114,7 +114,7 @@ func test_scratching_a_creature_through_the_player_raises_the_light() -> void:
 		_player().try_attack()
 	assert_true(creature.is_defeated())
 	assert_eq(_light().defeated, 1)
-	assert_almost_eq(_light().texture_scale, 0.72, 0.0001)
+	assert_almost_eq(_light().texture_scale, 0.88, 0.0001)
 	assert_eq(_floor.get_creatures().size(), _reserved() - 1)
 
 
@@ -132,9 +132,9 @@ func test_light_resets_on_the_next_floor_after_defeats() -> void:
 	var creature := _floor.get_creatures()[0]
 	for hit in 3:
 		creature.take_scratch()
-	assert_gt(_light().texture_scale, 0.6)
+	assert_gt(_light().texture_scale, 0.7)
 	_floor._on_door_choice_made(DoorMenu.UP)
-	assert_almost_eq(_light().texture_scale, 0.6, 0.0001)
+	assert_almost_eq(_light().texture_scale, 0.7, 0.0001)
 
 
 func _all_creatures_over(floors: int) -> Array[Creature]:
@@ -150,9 +150,9 @@ func test_floor_one_has_only_weak_creatures_of_the_region() -> void:
 	for creature in _all_creatures_over(20):
 		assert_true(creature.creature_id.ends_with("mata_atlantica"), creature.creature_id)
 		assert_false(creature.creature_id.contains("grande"), "Forte no andar 1")
-		assert_eq(creature.damage, 1)
+		assert_eq(creature.damage, 2)
 		assert_eq(creature.hits_to_defeat, 3)
-		assert_eq(creature.speed, 70.0)
+		assert_eq(creature.speed, 100.0)
 
 
 func test_floor_three_can_have_strong_creatures_too() -> void:
@@ -163,9 +163,9 @@ func test_floor_three_can_have_strong_creatures_too() -> void:
 	for creature in _all_creatures_over(30):
 		if creature.creature_id.contains("grande"):
 			strong += 1
-			assert_eq(creature.damage, 2)
+			assert_eq(creature.damage, 4)
 			assert_eq(creature.hits_to_defeat, 4)
-			assert_eq(creature.speed, 80.0)
+			assert_eq(creature.speed, 120.0)
 		else:
 			weak += 1
 	assert_gt(strong, 0, "A forte aparece a partir do andar 3")

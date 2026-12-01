@@ -31,7 +31,7 @@ func _load_sample() -> void:
 		(
 			HEADER
 			+ "fraca,Fraca,cerrado,1,3,70,1,2,maned_wolf\n"
-			+ "forte,Forte,cerrado,2,4,80,3,1,anteater\n"
+			+ "forte,Forte,cerrado,4,4,80,3,1,anteater\n"
 			+ "outra,Outra,litoral,1,3,70,1,1,crab\n"
 		)
 	)
@@ -44,7 +44,7 @@ func test_reads_every_column() -> void:
 	var strong := _catalog.get_entry("forte")
 	assert_eq(strong.display_name, "Forte")
 	assert_eq(strong.region, "cerrado")
-	assert_eq(strong.damage, 2)
+	assert_eq(strong.damage, 4)
 	assert_eq(strong.hits, 4)
 	assert_eq(strong.speed, 80.0)
 	assert_eq(strong.min_floor, 3)

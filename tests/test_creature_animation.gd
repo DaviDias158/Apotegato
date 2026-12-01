@@ -27,7 +27,7 @@ func _creature(with_art: bool = true, strong: bool = false) -> Creature:
 	var creature: Creature = autofree(CreatureScene.instantiate())
 	creature.position = MazeGrid.cell_to_position(Vector2i(1, 1))
 	var data := CreatureCatalog.Entry.new()
-	data.damage = 2 if strong else 1
+	data.damage = 4 if strong else 1
 	data.hits = 3
 	data.speed = 70.0
 	creature.setup(grid, _target, data)
