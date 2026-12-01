@@ -26,33 +26,36 @@ func _light() -> PlayerLight:
 
 
 func test_light_starts_at_the_base_scale() -> void:
-	assert_almost_eq(_light().texture_scale, 0.6, 0.0001)
+	assert_almost_eq(_light().texture_scale, 0.7, 0.0001)
 	assert_eq(_light().defeated, 0)
 
 
 func test_each_defeat_grows_the_light() -> void:
 	_light().add_defeat()
-	assert_almost_eq(_light().texture_scale, 0.72, 0.0001)
+	assert_almost_eq(_light().texture_scale, 0.88, 0.0001)
 	for i in 9:
 		_light().add_defeat()
-	assert_almost_eq(_light().texture_scale, 1.8, 0.0001)
+	assert_almost_eq(_light().texture_scale, 2.5, 0.0001)
+	for i in 3:
+		_light().add_defeat()
+	assert_almost_eq(_light().texture_scale, 3.0, 0.0001)
 	_light().add_defeat()
-	assert_almost_eq(_light().texture_scale, 1.8, 0.0001, "Teto de 1,8")
+	assert_almost_eq(_light().texture_scale, 3.0, 0.0001, "Teto de 3")
 
 
 func test_light_goes_back_to_the_base_on_a_new_floor() -> void:
 	_light().add_defeat()
 	_light().add_defeat()
-	assert_gt(_light().texture_scale, 0.6)
+	assert_gt(_light().texture_scale, 0.7)
 	_floor._on_door_choice_made(DoorMenu.UP)
-	assert_almost_eq(_light().texture_scale, 0.6, 0.0001)
+	assert_almost_eq(_light().texture_scale, 0.7, 0.0001)
 	assert_eq(_light().defeated, 0)
 
 
 func test_light_goes_back_to_the_base_on_a_region_change() -> void:
 	_light().add_defeat()
 	_floor._on_region_selected(Regions.LITORAL)
-	assert_almost_eq(_light().texture_scale, 0.6, 0.0001)
+	assert_almost_eq(_light().texture_scale, 0.7, 0.0001)
 
 
 func test_light_follows_the_player() -> void:
@@ -90,4 +93,4 @@ func test_project_uses_the_compatibility_renderer() -> void:
 func test_standalone_light_scene_starts_at_the_base() -> void:
 	var light: PlayerLight = autofree(LightScene.instantiate())
 	add_child(light)
-	assert_almost_eq(light.texture_scale, 0.6, 0.0001)
+	assert_almost_eq(light.texture_scale, 0.7, 0.0001)
