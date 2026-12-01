@@ -8,6 +8,7 @@ const PER_DEFEATED := 0.18
 ## Max light.
 const MAX := 3
 
+
 ## Light for defeated creatures on the floor. A negative number counts as zero.
 static func for_defeated(defeated: int) -> float:
 	return minf(BASE + PER_DEFEATED * maxi(defeated, 0), MAX)
