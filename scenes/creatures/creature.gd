@@ -61,7 +61,7 @@ const STRONG_TINT := Color(0.55, 0.45, 0.55)
 ## Velocidade do bote, em pixels por segundo.
 @export var lunge_speed := 160.0
 ## Descanso depois do bote, em segundos.
-@export var rest_seconds := 0.7
+@export var rest_seconds := 0.2
 ## Quanto a área do golpe avança além do corpo, na direção do bote, em pixels.
 @export var strike_reach := 8.0
 ## Velocidade do empurrão ao ser arranhada, em pixels por segundo.

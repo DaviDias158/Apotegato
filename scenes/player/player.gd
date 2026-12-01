@@ -39,7 +39,7 @@ const CREATURE_CENTER_OFFSET := Vector2(0, 4)
 ## Intervalo mínimo entre dois arranhões, em segundos.
 @export var attack_cooldown := 0.4
 ## Quanto tempo o gato fica invencível depois de levar um golpe, em segundos.
-@export var invulnerability_time := 1.0
+@export var invulnerability_time := 0.2
 ## Velocidade do empurrão ao levar um golpe, em pixels por segundo.
 @export var knockback_speed := 220.0
 ## Duração do empurrão, em segundos. Durante ele o gato não anda nem arranha.

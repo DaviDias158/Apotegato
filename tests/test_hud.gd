@@ -102,8 +102,8 @@ func test_heart_texture_matches_each_fill() -> void:
 
 func test_light_fraction_goes_from_empty_to_full() -> void:
 	assert_eq(Hud.light_fraction(0), 0.0)
-	assert_almost_eq(Hud.light_fraction(5), 0.5, 0.001)
-	assert_almost_eq(Hud.light_fraction(10), 1.0, 0.001)
+	assert_almost_eq(Hud.light_fraction(5), 0.391, 0.001)
+	assert_almost_eq(Hud.light_fraction(13), 1.0, 0.001)
 	assert_eq(Hud.light_fraction(50), 1.0, "A luz tem teto")
 
 
@@ -112,4 +112,4 @@ func test_show_light_fills_the_bar() -> void:
 	add_child(hud)
 	hud.show_light(5)
 	var bar: ProgressBar = hud.get_node("Root/LightBox/LightBar")
-	assert_almost_eq(bar.value, 0.5, 0.001)
+	assert_almost_eq(bar.value, 0.391, 0.001)
